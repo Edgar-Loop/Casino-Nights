@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cgslvkicq2u1p" path="res://Scripts/security_bot_hard.gd" id="1_qo1tm"]
 [ext_resource type="Texture2D" uid="uid://dt7rjlg08cf31" path="res://Assets/LibreSprites/SecurityBot Floor CN.png" id="2_f3bpo"]
+[ext_resource type="AudioStream" uid="uid://5hvp6neaqqi2" path="res://Audio/GroundDroneMovingSound.mp3" id="3_f3bpo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qo1tm"]
 size = Vector2(8, 13)
@@ -100,6 +101,12 @@ one_shot = true
 position = Vector2(-9, -1)
 scale = Vector2(1.1, 1.1)
 shape = SubResource("RectangleShape2D_f3bpo")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1156883974]
+stream = ExtResource("3_f3bpo")
+autoplay = true
+max_distance = 4096.0
+bus = &"SFX"
 
 [connection signal="body_entered" from="ScanArea" to="." method="_on_scan_area_body_entered"]
 [connection signal="body_exited" from="ScanArea" to="." method="_on_scan_area_body_exited"]

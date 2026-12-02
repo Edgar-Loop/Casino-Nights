@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bmxc0ltasd2nm"]
+
+[ext_resource type="Script" uid="uid://dtyv6msjrw43r" path="res://Scripts/LevelResults.tscn.gd" id="1_ye5fv"]
+
+[node name="LevelResults" type="CanvasLayer" unique_id=983724595]
+process_mode = 3
+layer = 11
+script = ExtResource("1_ye5fv")
+
+[node name="Control" type="Control" parent="." unique_id=614880108]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1153.0
+offset_bottom = 646.0
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1676677932]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 646.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Panel" unique_id=879462679]
+layout_mode = 0
+offset_right = 384.33334
+offset_bottom = 215.33334
+scale = Vector2(3, 3)
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1794752716]
+layout_mode = 2
+text = "== Level Complete =="
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1097402218]
+layout_mode = 2
+text = "Time:"
+horizontal_alignment = 1
+
+[node name="Chips" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1268707434]
+layout_mode = 2
+text = "Chips:"
+horizontal_alignment = 1
+
+[node name="Bonus" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1096787700]
+layout_mode = 2
+text = "Time Bonus:"
+horizontal_alignment = 1
+
+[node name="Earned" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1300381434]
+layout_mode = 2
+text = "Level Earnings:"
+horizontal_alignment = 1
+
+[node name="Total" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1072919121]
+layout_mode = 2
+text = "Total Money:"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="Control/Panel/VBoxContainer" unique_id=1168502421]
+layout_mode = 2
+text = "Continue"

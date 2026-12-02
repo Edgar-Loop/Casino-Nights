@@ -68,4 +68,5 @@ shape = SubResource("RectangleShape2D_gavrl")
 [node name="Airdroneflyingsound" type="AudioStreamPlayer" parent="." unique_id=451520329]
 stream = ExtResource("3_sd4xy")
 volume_db = -10.0
+bus = &"SFX"
 parameters/looping = true

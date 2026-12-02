@@ -9,6 +9,10 @@ extends CharacterBody2D
 @onready var body_collision: CollisionShape2D = $CollisionShape2D
 @onready var tase_area: Area2D = $TaseArea
 
+@export var stun_duration: float = 3.0
+
+var stun_time_left: float = 0.0
+
 var investigating: bool = false
 var investigation_target: Vector2 = Vector2.ZERO
 
@@ -31,6 +35,24 @@ func _ready() -> void:
 	tase_area.body_entered.connect(_on_body_entered)
 
 func _physics_process(delta: float) -> void:
+	if stun_time_left > 0.0:
+		stun_time_left = maxf(stun_time_left - delta, 0.0)
+
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+	
+	if is_instance_valid(tracked_player):
+		if tracked_player.mask_escape_time > 0.0:
+			chase_target = null
+			lose_target_timer.stop()
+
+		elif scan_area.overlaps_body(tracked_player):
+			if not tracked_player.is_hiding and not tracked_player.is_mask:
+				if chase_target != tracked_player:
+					chase_target = tracked_player
+					lose_target_timer.stop()
+	
 	if investigating:
 		var distance_to_target = global_position.distance_to(investigation_target)
 
@@ -122,15 +144,21 @@ func _on_scan_area_body_entered(body: Node2D) -> void:
 		return
 
 	tracked_player = body
-
 	if not body.hiding_changed.is_connected(_on_player_hiding_changed):
 		body.hiding_changed.connect(_on_player_hiding_changed)
-
 	if body.is_hiding:
 		return
-
+	if body.is_mask:
+		body.consume_mask()
+		chase_target = null
+		lose_target_timer.stop()
+		print("Robot was fooled by the mask!")
+		return
+	if body.mask_escape_time > 0.0:
+		return
 	chase_target = body
 	lose_target_timer.stop()
+
 	print("Player Entered Scan Area 2")
 
 func _on_scan_area_body_exited(body: Node2D) -> void:
@@ -156,10 +184,31 @@ func _on_player_hiding_changed(is_hiding: bool) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
-
+	if stun_time_left > 0.0:
+		return
+	if body.is_mask:
+		body.consume_mask()
+		if chase_target == body:
+			chase_target = null
+		lose_target_timer.stop()
+		print("Robot was fooled by the mask!")
+		return
+	if body.mask_escape_time > 0.0:
+		return
 	if body.is_hiding:
 		return
+	if body.has_taser:
+		body.consume_taser()
+		stun_time_left = stun_duration
+		chase_target = null
+		investigating = false
+		lose_target_timer.stop()
+		velocity = Vector2.ZERO
 
+		print("Player used the taser! Robot stunned!")
+		return
+		
+	print("Robot caught the player!")
 	get_tree().change_scene_to_file("res://Scenes/Caught.tscn")
 
 func investigate(target_position: Vector2) -> void:

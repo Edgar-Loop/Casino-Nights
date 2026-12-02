@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal hiding_changed(is_hiding: bool)
+signal mask_changed(is_mask: bool)
 
 @export var speed := 80
 @export var dash_speed: float = 180
@@ -12,8 +13,11 @@ signal hiding_changed(is_hiding: bool)
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+var mask_escape_time: float = 0.0
+
 var normal_collision_layer: int
 var has_mask: bool = false
+var has_taser: bool = false
 var is_mask: bool = false
 var is_hiding: bool = false
 var dash_time_left: float = 0
@@ -24,6 +28,7 @@ func _ready() -> void:
 	normal_collision_layer = collision_layer
 	
 func _physics_process(delta: float) -> void:
+	mask_escape_time = maxf(mask_escape_time - delta, 0.0)
 	dash_time_left = maxf(dash_time_left - delta, 0.0)
 	cooldown_time_left = maxf(cooldown_time_left - delta, 0.0)
 
@@ -35,6 +40,12 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Dash"):
 		if cooldown_time_left <= 0 and direction != Vector2.ZERO:
+			if is_mask:
+				is_mask = false
+				has_mask = false
+				mask_item.visible = false
+				mask_changed.emit(false)
+				print("You sprinted and lost the mask!")
 			dash_direction = direction.normalized()
 			dash_time_left = dash_duration
 			cooldown_time_left = dash_cooldown
@@ -59,7 +70,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 			
 	if Input.is_action_just_pressed("Mask"):
-		is_mask = !is_mask
+		if has_mask and not is_mask:
+			is_mask = true
+			mask_changed.emit(true)
+			print("Mask equipped!")
+		else:
+			print("You don't have a mask!")
 
 func enter_hiding() -> void:
 	dash_time_left = 0
@@ -89,14 +105,35 @@ func show_pickup_notification(item_name: String, item_texture: Texture2D) -> voi
 		return
 
 	if item_name == "Mask":
+		has_mask = true
 		mask_item.texture = item_texture
 		mask_item.visible = true
 		print("Mask item shown")
 
 	elif item_name == "Taser":
+		has_taser = true
 		taser_item.texture = item_texture
 		taser_item.visible = true
 		print("Taser item shown")
 
 	else:
 		print("Item name doesn't match: ", item_name)
+
+func consume_mask() -> void:
+	if not is_mask:
+		return
+	is_mask = false
+	has_mask = false
+	mask_item.visible = false
+	mask_changed.emit(false)
+	mask_escape_time = 10.0
+
+	print("Mask used! Escape now!")
+
+func consume_taser() -> void:
+	if not has_taser:
+		return
+	has_taser = false
+	taser_item.visible = false
+
+	print("Taser used!")

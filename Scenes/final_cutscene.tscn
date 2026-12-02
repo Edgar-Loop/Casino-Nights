@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dthia5s6e8h7t"]
+
+[ext_resource type="Texture2D" uid="uid://dg4360oadjggo" path="res://Assets/LibreSprites/black background.png" id="1_t5xjq"]
+[ext_resource type="Script" uid="uid://okdltweab5lb" path="res://Scripts/final_cutscene.gd" id="1_yiaxy"]
+
+[node name="FinalCutscene" type="Node2D" unique_id=1826359949]
+script = ExtResource("1_yiaxy")
+
+[node name="BlackBackground" type="Sprite2D" parent="." unique_id=2057938132]
+position = Vector2(498, 374)
+texture = ExtResource("1_t5xjq")
+
+[node name="Dialogue" type="Node" parent="." unique_id=1355048920]
+
+[node name="Dialogue" type="Label" parent="Dialogue" unique_id=190838314]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DaughterPhoto" type="TextureRect" parent="Dialogue/Dialogue" unique_id=884670409]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fade" type="ColorRect" parent="Dialogue/Dialogue" unique_id=604801022]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

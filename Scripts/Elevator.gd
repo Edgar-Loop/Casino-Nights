@@ -32,7 +32,7 @@ func _process(_delta: float) -> void:
 		animated_sprite_2d.play("Close")
 		await animated_sprite_2d.animation_finished
 		await winner.finished
-		Levelmanager.go_to_next_level()
+		Levelmanager.show_level_results()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
