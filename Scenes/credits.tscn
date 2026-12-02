@@ -76,5 +76,10 @@ offset_right = 604.6667
 offset_bottom = 376.0
 text = " Audio Direction:
  Casey Lyons
+<<<<<<< HEAD
+ Casey's Friend
+Edgar Lopez
+=======
 Casey's Friend
+>>>>>>> main
 "
