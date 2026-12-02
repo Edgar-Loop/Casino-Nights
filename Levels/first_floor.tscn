@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dcmmn46i64yg1" path="res://Scenes/janitor_room.tscn" id="13_aj23g"]
 [ext_resource type="PackedScene" uid="uid://vuts4vnxyy5a" path="res://Scenes/table_hiding.tscn" id="13_ejaww"]
 [ext_resource type="PackedScene" uid="uid://ca7a2qeku4ikm" path="res://Scenes/table_2_hiding.tscn" id="14_w1a0u"]
+[ext_resource type="PackedScene" uid="uid://bxyxkjknbngtl" path="res://Scenes/pause_menu.tscn" id="16_aj23g"]
 
 [node name="first_floor" type="Node2D" unique_id=1481921450]
 
@@ -216,3 +217,5 @@ position = Vector2(560, -10)
 
 [node name="Table2Hiding3" parent="InteractableAssets" unique_id=675495048 instance=ExtResource("14_w1a0u")]
 position = Vector2(1232, -11)
+
+[node name="PauseMenu" parent="." unique_id=902276345 instance=ExtResource("16_aj23g")]

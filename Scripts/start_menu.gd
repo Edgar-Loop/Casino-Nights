@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var settings_panel = $SettingsPanel
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var menu_buttons: CanvasLayer = $AnimatedSprite2D/MenuButtons
 @onready var dialogue: Node2D = $Dialogue
@@ -36,7 +37,9 @@ var dialogue_active: bool = false
 func _ready() -> void:
 	dialogue.hide()
 	menu_buttons.hide()
-
+	settings_panel.hide()
+	settings_panel.back_pressed.connect(_on_settings_back)
+	
 	animated_sprite_2d.animation_finished.connect(_on_animation_finished)
 	play.pressed.connect(_on_play_pressed)
 	settings.pressed.connect(_on_settings_pressed)
@@ -77,8 +80,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			show_dialogue_line()
 
 func _on_settings_pressed() -> void:
-	print("open settings")
+	menu_buttons.hide()
+	settings_panel.show()
 
+func _on_settings_back() -> void:
+	settings_panel.hide()
+	menu_buttons.show()
+	
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 

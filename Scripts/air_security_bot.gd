@@ -23,10 +23,7 @@ var player: Node2D = null
 func _ready() -> void:
 	sound.play()
 	sound.volume_db = quiet_volume_db
-
 	start_x = global_position.x
-
-	# Find the player independently of ScanArea.
 	var players = get_tree().get_nodes_in_group("player")
 	if players.size() > 0:
 		player = players[0] as Node2D

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vgpcjhph723i" path="res://Scripts/start_menu.gd" id="1_jgtwh"]
 [ext_resource type="Texture2D" uid="uid://beeg5ff71o8lx" path="res://Assets/LibreSprites/Intro CN spreadsheet.png" id="1_juhg0"]
+[ext_resource type="PackedScene" uid="uid://c35dtkponcdk5" path="res://Scenes/settings_panel.tscn" id="3_m6uer"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m6uer"]
 atlas = ExtResource("1_juhg0")
@@ -132,3 +133,5 @@ offset_top = -1.0162592e-05
 offset_right = 374.33334
 offset_bottom = 53.333332
 texture = SubResource("CanvasTexture_r7wmg")
+
+[node name="SettingsPanel" parent="." unique_id=1304525712 instance=ExtResource("3_m6uer")]
