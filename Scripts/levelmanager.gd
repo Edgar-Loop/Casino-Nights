@@ -11,11 +11,9 @@ var level_scenes: Array[String] = [
 	"res://Levels/fourth_floor.tscn"
 ]
 
-# Money
 var total_money: int = 0
 var level_chip_money: int = 0
 
-# Timer and bonus
 var level_start_time: int = 0
 var level_completed: bool = false
 
@@ -28,12 +26,10 @@ var results_screen: Node = null
 func _ready() -> void:
 	start_level()
 
-
 func start_level() -> void:
 	level_chip_money = 0
 	level_completed = false
 	level_start_time = Time.get_ticks_msec()
-
 
 func collect_chip(value: int) -> void:
 	if level_completed:
@@ -43,7 +39,6 @@ func collect_chip(value: int) -> void:
 
 	print("Chip collected: $", value)
 	print("Chips this level: $", level_chip_money)
-
 
 func finish_level() -> Dictionary:
 	if level_completed:
@@ -75,7 +70,6 @@ func finish_level() -> Dictionary:
 		"total": total_money
 	}
 
-
 func show_level_results() -> void:
 	var results: Dictionary = finish_level()
 
@@ -88,7 +82,6 @@ func show_level_results() -> void:
 
 	results_screen.setup(results)
 
-
 func continue_after_results() -> void:
 	get_tree().paused = false
 
@@ -98,7 +91,6 @@ func continue_after_results() -> void:
 	results_screen = null
 
 	go_to_next_level()
-
 
 func go_to_next_level() -> void:
 	var next_level = current_level + 1
