@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8npjkb5ybqr"
-path="res://.godot/imported/Cn BadEndPrototype.png-c0f620503c06cdadb78465a2278d6be0.ctex"
+uid="uid://dg4360oadjggo"
+path="res://.godot/imported/black background.png-81c9b0c217aae56c9d6e1b598c76d88c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/LibreSprites/Cn BadEndPrototype.png"
-dest_files=["res://.godot/imported/Cn BadEndPrototype.png-c0f620503c06cdadb78465a2278d6be0.ctex"]
+source_file="res://Assets/LibreSprites/black background.png"
+dest_files=["res://.godot/imported/black background.png-81c9b0c217aae56c9d6e1b598c76d88c.ctex"]
 
 [params]
 

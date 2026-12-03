@@ -9,7 +9,8 @@ script = ExtResource("1_5wrcg")
 
 [node name="Loser" type="AudioStreamPlayer" parent="." unique_id=987474914]
 stream = ExtResource("3_itxwe")
-volume_db = -20.0
+volume_db = -5.0
+bus = &"Music"
 
 [node name="GameOverCn" type="Sprite2D" parent="." unique_id=1404705477]
 position = Vector2(570, 323.5)

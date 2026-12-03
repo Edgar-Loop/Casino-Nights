@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var settings_panel = $SettingsPanel
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var menu_buttons: CanvasLayer = $AnimatedSprite2D/MenuButtons
 @onready var dialogue: Node2D = $Dialogue
@@ -8,6 +9,7 @@ extends Node2D
 @onready var play: Button = $AnimatedSprite2D/MenuButtons/Play
 @onready var settings: Button = $AnimatedSprite2D/MenuButtons/Settings
 @onready var quit: Button = $AnimatedSprite2D/MenuButtons/Quit
+@onready var credits: Button = $AnimatedSprite2D/MenuButtons/Credits
 
 var dialogue_lines: Array[String] = [
 	"Mr. A (Phone): Hello? You there?",
@@ -35,11 +37,14 @@ var dialogue_active: bool = false
 func _ready() -> void:
 	dialogue.hide()
 	menu_buttons.hide()
-
+	settings_panel.hide()
+	settings_panel.back_pressed.connect(_on_settings_back)
+	
 	animated_sprite_2d.animation_finished.connect(_on_animation_finished)
 	play.pressed.connect(_on_play_pressed)
 	settings.pressed.connect(_on_settings_pressed)
 	quit.pressed.connect(_on_quit_pressed)
+	credits.pressed.connect(_on_credits_pressed)
 
 	animated_sprite_2d.play("Intro")
 
@@ -75,7 +80,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			show_dialogue_line()
 
 func _on_settings_pressed() -> void:
-	print("open settings")
+	menu_buttons.hide()
+	settings_panel.show()
 
+func _on_settings_back() -> void:
+	settings_panel.hide()
+	menu_buttons.show()
+	
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func _on_credits_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/credits.tscn")

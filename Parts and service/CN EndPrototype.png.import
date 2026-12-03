@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e2miel0ahdtc"
-path="res://.godot/imported/CN EndPrototype.png-d7a75a321748de15cbc34955e7b93586.ctex"
+path="res://.godot/imported/CN EndPrototype.png-f5ddc7c438b4105a6b439e3a5a75bda9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/LibreSprites/CN EndPrototype.png"
-dest_files=["res://.godot/imported/CN EndPrototype.png-d7a75a321748de15cbc34955e7b93586.ctex"]
+source_file="res://Parts and service/CN EndPrototype.png"
+dest_files=["res://.godot/imported/CN EndPrototype.png-f5ddc7c438b4105a6b439e3a5a75bda9.ctex"]
 
 [params]
 
