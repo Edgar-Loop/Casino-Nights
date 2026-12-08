@@ -13,6 +13,8 @@ signal mask_changed(is_mask: bool)
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+var movement_locked: bool = false
+
 var mask_escape_time: float = 0.0
 
 var normal_collision_layer: int
@@ -28,6 +30,10 @@ func _ready() -> void:
 	normal_collision_layer = collision_layer
 	
 func _physics_process(delta: float) -> void:
+	if movement_locked:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 	mask_escape_time = maxf(mask_escape_time - delta, 0.0)
 	dash_time_left = maxf(dash_time_left - delta, 0.0)
 	cooldown_time_left = maxf(cooldown_time_left - delta, 0.0)

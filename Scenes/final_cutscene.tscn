@@ -6,7 +6,7 @@
 [node name="FinalCutscene" type="Node2D" unique_id=1826359949]
 script = ExtResource("1_yiaxy")
 
-[node name="BlackBackground" type="Sprite2D" parent="." unique_id=2057938132]
+[node name="Background" type="Sprite2D" parent="." unique_id=2057938132]
 position = Vector2(498, 374)
 texture = ExtResource("1_t5xjq")
 

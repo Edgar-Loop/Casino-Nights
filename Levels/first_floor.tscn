@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://vuts4vnxyy5a" path="res://Scenes/table_hiding.tscn" id="13_ejaww"]
 [ext_resource type="PackedScene" uid="uid://ca7a2qeku4ikm" path="res://Scenes/table_2_hiding.tscn" id="14_w1a0u"]
 [ext_resource type="PackedScene" uid="uid://bxyxkjknbngtl" path="res://Scenes/pause_menu.tscn" id="16_aj23g"]
+[ext_resource type="PackedScene" uid="uid://wslajcnlb7fx" path="res://Scenes/black_chip.tscn" id="17_muv0p"]
+[ext_resource type="PackedScene" uid="uid://xk3kstp0osga" path="res://Scenes/red_chip.tscn" id="19_bn1sb"]
 
 [node name="first_floor" type="Node2D" unique_id=1481921450]
 
@@ -42,6 +44,18 @@ position = Vector2(579, -10)
 
 [node name="blue coin" parent="Collectables" unique_id=887439532 instance=ExtResource("4_h7ucv")]
 position = Vector2(605, 40)
+
+[node name="black chip" parent="Collectables" unique_id=1374822201 instance=ExtResource("17_muv0p")]
+z_index = 5
+position = Vector2(1725, 40)
+
+[node name="green chip2" parent="Collectables" unique_id=1176621996 instance=ExtResource("3_35ap5")]
+z_index = 5
+position = Vector2(1881, 20)
+
+[node name="red chip" parent="Collectables" unique_id=379120863 instance=ExtResource("19_bn1sb")]
+z_index = 5
+position = Vector2(1820, 40)
 
 [node name="LevelComplete" parent="." unique_id=685382877 instance=ExtResource("5_muv0p")]
 position = Vector2(1972, -25)

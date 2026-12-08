@@ -17,6 +17,10 @@ func _process(_delta: float) -> void:
 	if player_nearby and Input.is_action_just_pressed("Interact") and not door_activating:
 		door_activating = true
 
+		if is_instance_valid(player):
+			player.movement_locked = true
+			player.velocity = Vector2.ZERO
+
 		animated_sprite_2d.play("Open")
 		Music.stop()
 		winner.play()
@@ -32,6 +36,7 @@ func _process(_delta: float) -> void:
 		animated_sprite_2d.play("Close")
 		await animated_sprite_2d.animation_finished
 		await winner.finished
+
 		Levelmanager.show_level_results()
 
 func _on_body_entered(body: Node2D) -> void:

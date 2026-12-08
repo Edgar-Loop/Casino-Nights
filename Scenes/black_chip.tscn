@@ -23,6 +23,7 @@ size = Vector2(2, 1)
 
 [node name="black chip" type="Area2D" unique_id=1374822201]
 script = ExtResource("1_h0pt4")
+amount = 300
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1478260852]
 sprite_frames = SubResource("SpriteFrames_vb6br")
