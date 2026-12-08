@@ -14,8 +14,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vb6br"]
-size = Vector2(3, 1)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rdaht"]
+size = Vector2(2, 1)
 
 [node name="purple chip" type="Area2D" unique_id=1218024402]
 collision_mask = 2
@@ -25,8 +25,12 @@ script = ExtResource("1_rdaht")
 position = Vector2(1, -16)
 sprite_frames = SubResource("SpriteFrames_oh2mb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=30150310]
-position = Vector2(0.5, -0.5)
-shape = SubResource("RectangleShape2D_vb6br")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=212301136]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_rdaht")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="PickupPrompt" type="Label" parent="." unique_id=868821859]
+offset_right = 64.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 13
+text = "E - Pick up"

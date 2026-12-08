@@ -24,11 +24,13 @@ size = Vector2(2, 1)
 [node name="green chip" type="Area2D" unique_id=1422851764]
 script = ExtResource("1_umoyh")
 item_id = "green_chip"
+amount = 200
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1587845363]
 sprite_frames = SubResource("SpriteFrames_vb6br")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1811127105]
+visible = false
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_vb6br")
 

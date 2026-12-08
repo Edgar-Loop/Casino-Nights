@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://dbu56uhwmyhbh" path="res://Scenes/vent.tscn" id="12_tyndc"]
 [ext_resource type="PackedScene" uid="uid://b5j5ueqw8lls7" path="res://Scenes/elevator_prop.tscn" id="13_advho"]
 [ext_resource type="PackedScene" uid="uid://ddtfde0llg8ek" path="res://Scenes/player.tscn" id="13_mxmp3"]
+[ext_resource type="PackedScene" uid="uid://bxyxkjknbngtl" path="res://Scenes/pause_menu.tscn" id="15_qvshj"]
+[ext_resource type="PackedScene" uid="uid://dffx6nmn6iil8" path="res://Scenes/level_complete.tscn" id="16_dyfdl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uch13"]
 texture = ExtResource("1_soljp")
@@ -281,3 +283,8 @@ position_smoothing_speed = 10.0
 
 [node name="Elevator_prop" parent="." unique_id=161873961 instance=ExtResource("13_advho")]
 position = Vector2(-261, -25)
+
+[node name="PauseMenu" parent="." unique_id=902276345 instance=ExtResource("15_qvshj")]
+
+[node name="Elevator" parent="." unique_id=685382877 instance=ExtResource("16_dyfdl")]
+position = Vector2(1124, -25)
