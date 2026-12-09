@@ -140,6 +140,20 @@ tile_set = SubResource("TileSet_vb6br")
 tile_map_data = PackedByteArray("AAAAAP3/AQAAAAAAAAAAAP7/AQAAAAEAAAABAP3/AQABAAAAAAABAP7/AQABAAEAAAAHAP3/AQAAAAAAAAAHAP7/AQAAAAEAAAAIAP3/AQABAAAAAAAIAP7/AQABAAEAAAADAP3/AQAAAAAAAAADAP7/AQAAAAEAAAAEAP3/AQABAAAAAAAEAP7/AQABAAEAAAACAAMAAQAAAAAAAAACAAQAAQAAAAEAAAADAAMAAQABAAAAAAADAAQAAQABAAEAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAEAAAAFAAMAAQABAAAAAAAFAAQAAQABAAEAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAEAAAAHAAMAAQABAAAAAAAHAAQAAQABAAEAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAEAAAAJAAMAAQABAAAAAAAJAAQAAQABAAEAAAAfAAAAAQAAAAAAAAAfAAEAAQAAAAEAAAAgAAAAAQABAAAAAAAgAAEAAQABAAEAAAAhAAAAAQAAAAAAAAAhAAEAAQAAAAEAAAAiAAAAAQABAAAAAAAiAAEAAQABAAEAAAAjAAAAAQAAAAAAAAAjAAEAAQAAAAEAAAAkAAAAAQABAAAAAAAkAAEAAQABAAEAAAAvAAMAAQAAAAAAAAAvAAQAAQAAAAEAAAAwAAMAAQABAAAAAAAwAAQAAQABAAEAAAAzAAMAAQAAAAAAAAAzAAQAAQAAAAEAAAA0AAMAAQABAAAAAAA0AAQAAQABAAEAAAAWAP7/AAAAAAAAAAAWAP//AAAAAAEAAAAXAP7/AAABAAAAAAAXAP//AAABAAEAAABAAP7/AAAAAAAAAABAAP//AAAAAAEAAABBAP7/AAABAAAAAABBAP//AAABAAEAAAA+AP7/AAAAAAAAAAA+AP//AAAAAAEAAAA/AP7/AAABAAAAAAA/AP//AAABAAEAAABAAAAAAAAAAAAAAABAAAEAAAAAAAEAAABBAAAAAAABAAAAAABBAAEAAAABAAEAAABCAAAAAAAAAAAAAABCAAEAAAAAAAEAAABDAAAAAAABAAAAAABDAAEAAAABAAEAAABEAP7/AgAAAAEAAABFAP7/AgABAAEAAABEAAAAAgAAAAEAAABFAAAAAgABAAEAAAD5//7/AgAAAAEAAAD6//7/AgABAAEAAAALAAQAAgAAAAEAAAAMAAQAAgABAAEAAAAAAAQAAgAAAAEAAAABAAQAAgABAAEAAAAlAAEAAgAAAAEAAAAmAAEAAgABAAEAAAD0/wMAAwAAAAAAAAD0/wQAAwAAAAEAAAD1/wMAAwABAAAAAAD1/wQAAwABAAEAAABJAAMAAwAAAAAAAABJAAQAAwAAAAEAAABKAAMAAwABAAAAAABKAAQAAwABAAEAAAA=")
 tile_set = SubResource("TileSet_oh2mb")
 
+[node name="Player" parent="." unique_id=1872723064 instance=ExtResource("15_4hk2r")]
+position = Vector2(-261, -32)
+speed = 90
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=871003824]
+zoom = Vector2(4.5, 4.5)
+limit_left = -288
+limit_top = -64
+limit_right = 1248
+limit_bottom = 80
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
 [node name="InteractableAssests" type="Node" parent="." unique_id=1271122535]
 
 [node name="MachineHiding" parent="InteractableAssests" unique_id=1653352921 instance=ExtResource("7_icp47")]
@@ -160,9 +174,6 @@ position = Vector2(768, -16)
 [node name="TableHiding2" parent="InteractableAssests" unique_id=1650695929 instance=ExtResource("9_xlq3t")]
 position = Vector2(-224, 64)
 
-[node name="Vent" parent="InteractableAssests" unique_id=1697855354 instance=ExtResource("10_vp5j2")]
-position = Vector2(-44, -37)
-
 [node name="janitor_door" parent="InteractableAssests" unique_id=1431494753 instance=ExtResource("6_cpa6n")]
 position = Vector2(507, -33)
 closet_scene = ExtResource("11_lt5m3")
@@ -178,34 +189,20 @@ position = Vector2(1220, -41)
 
 [node name="bots" type="Node" parent="." unique_id=1770592622]
 
-[node name="SecurityBot" parent="bots" unique_id=1842787356 groups=["Robots"] instance=ExtResource("12_vp5j2")]
-position = Vector2(366, 16)
-
 [node name="AirSecurityBot" parent="bots" unique_id=1155908972 instance=ExtResource("13_4hk2r")]
 position = Vector2(701, -2)
 
-[node name="SecurityBot2" parent="bots" unique_id=1584588725 groups=["Robots"] instance=ExtResource("14_f7ndf")]
+[node name="SecurityBot" parent="bots" unique_id=1842787356 instance=ExtResource("12_vp5j2")]
+position = Vector2(366, 16)
+
+[node name="SecurityBot2" parent="bots" unique_id=1584588725 instance=ExtResource("14_f7ndf")]
 position = Vector2(1071, 34)
 
-[node name="SecurityBot3" parent="bots" unique_id=1677562410 groups=["Robots"] instance=ExtResource("14_f7ndf")]
+[node name="SecurityBot3" parent="bots" unique_id=1677562410 instance=ExtResource("14_f7ndf")]
 position = Vector2(-88, 15)
 
-[node name="SecurityBot4" parent="bots" unique_id=488463702 groups=["Robots"] instance=ExtResource("12_vp5j2")]
+[node name="SecurityBot4" parent="bots" unique_id=488463702 instance=ExtResource("12_vp5j2")]
 position = Vector2(749, 14)
-
-[node name="Player" parent="." unique_id=1872723064 instance=ExtResource("15_4hk2r")]
-position = Vector2(-261, -32)
-speed = 90
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=871003824]
-zoom = Vector2(4.5, 4.5)
-limit_left = -288
-limit_top = -64
-limit_right = 1248
-limit_bottom = 80
-limit_smoothed = true
-position_smoothing_enabled = true
-position_smoothing_speed = 10.0
 
 [node name="Collectables" type="Node" parent="." unique_id=1662538464]
 
@@ -228,5 +225,8 @@ position = Vector2(838, 50)
 
 [node name="Elevator_prop" parent="Assets" unique_id=161873961 instance=ExtResource("14_gtlse")]
 position = Vector2(-261, -40)
+
+[node name="Vent" parent="Assets" unique_id=1697855354 instance=ExtResource("10_vp5j2")]
+position = Vector2(-44, -37)
 
 [node name="PauseMenu" parent="." unique_id=902276345 instance=ExtResource("20_3xmiv")]

@@ -8,7 +8,8 @@ var level_scenes: Array[String] = [
 	"res://Levels/first_floor.tscn",
 	"res://Levels/second_floor.tscn",
 	"res://Levels/third_floor.tscn",
-	"res://Levels/fourth_floor.tscn"
+	"res://Levels/fourth_floor.tscn",
+	"res://Levels/vault_room.tscn"
 ]
 
 var total_money: int = 0

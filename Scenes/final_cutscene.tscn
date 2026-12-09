@@ -1,27 +1,171 @@
 [gd_scene format=3 uid="uid://dthia5s6e8h7t"]
 
-[ext_resource type="Texture2D" uid="uid://dg4360oadjggo" path="res://Assets/LibreSprites/black background.png" id="1_t5xjq"]
 [ext_resource type="Script" uid="uid://okdltweab5lb" path="res://Scripts/final_cutscene.gd" id="1_yiaxy"]
+[ext_resource type="Texture2D" uid="uid://dlmui4mgolj4m" path="res://Assets/LibreSprites/CN EndAnimation.png" id="2_yiaxy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlqs8"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(256, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xie6r"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(512, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g10gs"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(768, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xiv6h"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(1024, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d23e6"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(0, 128, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aathn"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(256, 128, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_im6pn"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(512, 128, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guf62"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(768, 128, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qx2m"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(1024, 128, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiafm"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(0, 256, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8hjl"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(256, 256, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pa0p"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(512, 256, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yoexq"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(768, 256, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11dyr"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(1024, 256, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76mbf"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(0, 384, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us4pj"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(256, 384, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_137nq"]
+atlas = ExtResource("2_yiaxy")
+region = Rect2(0, 0, 256, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r7wmg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlqs8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xie6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g10gs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xiv6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d23e6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aathn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_im6pn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_guf62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qx2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiafm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8hjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pa0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yoexq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11dyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76mbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_us4pj")
+}],
+"loop": 0,
+"name": &"Animation_end",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_137nq")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_yiaxy"]
 
 [node name="FinalCutscene" type="Node2D" unique_id=1826359949]
 script = ExtResource("1_yiaxy")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=2057938132]
-position = Vector2(498, 374)
-texture = ExtResource("1_t5xjq")
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=428837685]
+position = Vector2(578, 326)
+scale = Vector2(4.515625, 5.046875)
+sprite_frames = SubResource("SpriteFrames_r7wmg")
+animation = &"Animation_end"
+autoplay = "Normal"
+speed_scale = 0.5
 
-[node name="Dialogue" type="Node" parent="." unique_id=1355048920]
+[node name="Dialogue" type="CanvasLayer" parent="." unique_id=411047752]
 
-[node name="Dialogue" type="Label" parent="Dialogue" unique_id=190838314]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Dialogue" type="Label" parent="Dialogue" unique_id=1910865210]
+offset_left = 17.0
+offset_top = 471.00003
+offset_right = 387.0
+offset_bottom = 528.0
+scale = Vector2(3, 3)
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+text = "This is a test"
+autowrap_mode = 2
 
-[node name="DaughterPhoto" type="TextureRect" parent="Dialogue/Dialogue" unique_id=884670409]
+[node name="TextureRect" type="TextureRect" parent="Dialogue/Dialogue" unique_id=1104630177]
+modulate = Color(0.4558012, 0.44212747, 0.44030702, 1)
+z_index = -1
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Fade" type="ColorRect" parent="Dialogue/Dialogue" unique_id=604801022]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 0.33333325
+offset_top = -1.0162592e-05
+offset_right = 374.33334
+offset_bottom = 53.333332
+texture = SubResource("CanvasTexture_yiaxy")

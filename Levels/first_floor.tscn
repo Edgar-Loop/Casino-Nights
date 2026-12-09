@@ -57,9 +57,6 @@ position = Vector2(1881, 20)
 z_index = 5
 position = Vector2(1820, 40)
 
-[node name="LevelComplete" parent="." unique_id=685382877 instance=ExtResource("5_muv0p")]
-position = Vector2(1972, -25)
-
 [node name="LabelManager" type="Node" parent="." unique_id=1188948132]
 
 [node name="Label" type="Label" parent="LabelManager" unique_id=198216491]
@@ -132,14 +129,14 @@ paragraph_separator = "/n"
 
 [node name="BotManager" type="Node" parent="." unique_id=1409331972]
 
-[node name="SecurityBot3" parent="BotManager" unique_id=1842787356 groups=["Robots"] instance=ExtResource("6_b7l6e")]
+[node name="SecurityBot3" parent="BotManager" unique_id=1842787356 instance=ExtResource("6_b7l6e")]
 position = Vector2(-39, 49)
 
-[node name="SecurityBot" parent="BotManager" unique_id=1199847749 groups=["Robots"] instance=ExtResource("7_bn1sb")]
+[node name="SecurityBot" parent="BotManager" unique_id=1199847749 instance=ExtResource("7_bn1sb")]
 z_index = 2
 position = Vector2(282, 20)
 
-[node name="SecurityBot2" parent="BotManager" unique_id=1482475924 groups=["Robots"] instance=ExtResource("8_k7fr2")]
+[node name="SecurityBot2" parent="BotManager" unique_id=1482475924 instance=ExtResource("8_k7fr2")]
 z_index = 2
 position = Vector2(711, 16)
 
@@ -231,5 +228,8 @@ position = Vector2(560, -10)
 
 [node name="Table2Hiding3" parent="InteractableAssets" unique_id=675495048 instance=ExtResource("14_w1a0u")]
 position = Vector2(1232, -11)
+
+[node name="LevelComplete" parent="InteractableAssets" unique_id=685382877 instance=ExtResource("5_muv0p")]
+position = Vector2(1972, -25)
 
 [node name="PauseMenu" parent="." unique_id=902276345 instance=ExtResource("16_aj23g")]
