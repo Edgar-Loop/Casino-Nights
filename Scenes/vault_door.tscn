@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://deb468amem0gx"]
+
+[ext_resource type="Script" uid="uid://cvn7y3axqx0jx" path="res://Scripts/vault_door.gd" id="1_8tfja"]
+[ext_resource type="AudioStream" uid="uid://bffynci5jm2uo" path="res://Audio/Winner.mp3" id="2_eumy3"]
+[ext_resource type="Texture2D" uid="uid://cr3st1t6cyyvr" path="res://Assets/LibreSprites/CN VaultDoor.png" id="2_y7li1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gavrl"]
+size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eumy3"]
+atlas = ExtResource("2_y7li1")
+region = Rect2(0, 16, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i757o"]
+atlas = ExtResource("2_y7li1")
+region = Rect2(0, 16, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtkd8"]
+atlas = ExtResource("2_y7li1")
+region = Rect2(32, 16, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijbas"]
+atlas = ExtResource("2_y7li1")
+region = Rect2(64, 16, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j62k6"]
+atlas = ExtResource("2_y7li1")
+region = Rect2(96, 16, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igwxq"]
+atlas = ExtResource("2_y7li1")
+region = Rect2(128, 16, 32, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r7wmg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eumy3")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i757o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtkd8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijbas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j62k6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igwxq")
+}],
+"loop": 0,
+"name": &"Open",
+"speed": 5.0
+}]
+
+[node name="VaultDoor" type="Node2D" unique_id=1719480754]
+script = ExtResource("1_8tfja")
+
+[node name="Winner" type="AudioStreamPlayer" parent="." unique_id=1425192239]
+stream = ExtResource("2_eumy3")
+volume_db = -5.0
+bus = &"Music"
+
+[node name="interact_area" type="Area2D" parent="." unique_id=1412276513]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interact_area" unique_id=152924549]
+z_index = 1
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_gavrl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849960679]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_r7wmg")
+animation = &"Normal"
+autoplay = "Normal"

@@ -2,11 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://b42h07uf2erb1" path="res://Assets/LibreSprites/New Casino Background CN.png" id="1_q381r"]
 [ext_resource type="Texture2D" uid="uid://n4t6y40hw614" path="res://Assets/LibreSprites/Sprite background items CN.png" id="2_2k62b"]
+[ext_resource type="PackedScene" uid="uid://ddtfde0llg8ek" path="res://Scenes/player.tscn" id="3_c750k"]
 [ext_resource type="PackedScene" uid="uid://cyifkmin5y8cn" path="res://Scenes/machine_hiding.tscn" id="3_ifxxn"]
 [ext_resource type="PackedScene" uid="uid://crwn6cavrvotv" path="res://Scenes/janitor_door.tscn" id="4_1pmsl"]
 [ext_resource type="PackedScene" uid="uid://vuts4vnxyy5a" path="res://Scenes/table_hiding.tscn" id="4_lc16d"]
 [ext_resource type="PackedScene" uid="uid://b5j5ueqw8lls7" path="res://Scenes/elevator_prop.tscn" id="5_c750k"]
+[ext_resource type="PackedScene" uid="uid://dcmmn46i64yg1" path="res://Scenes/janitor_room.tscn" id="6_ja6tw"]
 [ext_resource type="PackedScene" uid="uid://dbu56uhwmyhbh" path="res://Scenes/vent.tscn" id="7_8lpbp"]
+[ext_resource type="PackedScene" uid="uid://dffx6nmn6iil8" path="res://Scenes/level_complete.tscn" id="7_blun6"]
 [ext_resource type="PackedScene" uid="uid://bgy1rymqfn5jf" path="res://Scenes/AirSecurityBot.tscn" id="8_blun6"]
 [ext_resource type="PackedScene" uid="uid://bn0v70ekjro5g" path="res://Scenes/security_bot_medium.tscn" id="9_ja6tw"]
 [ext_resource type="PackedScene" uid="uid://depvr2m326b2x" path="res://Scenes/security_bot_hard.tscn" id="10_ypvp0"]
@@ -14,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b4uh35lt51yt4" path="res://Scenes/green_chip.tscn" id="12_tuntr"]
 [ext_resource type="PackedScene" uid="uid://wslajcnlb7fx" path="res://Scenes/black_chip.tscn" id="13_5xs5f"]
 [ext_resource type="PackedScene" uid="uid://rsxek7sgoobo" path="res://Scenes/blue_coin.tscn" id="14_t501u"]
+[ext_resource type="PackedScene" uid="uid://bxyxkjknbngtl" path="res://Scenes/pause_menu.tscn" id="17_blun6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cm52l"]
 texture = ExtResource("1_q381r")
@@ -161,53 +165,78 @@ tile_set = SubResource("TileSet_fopul")
 tile_map_data = PackedByteArray("AAABAAAAAgAKAAIAAAABAAEAAgAKAAMAAAACAAAAAgALAAIAAAACAAEAAgALAAMAAAAHAAAAAgAKAAIAAAAHAAEAAgAKAAMAAAAIAAAAAgALAAIAAAAIAAEAAgALAAMAAAD5//7/AgAIAAIAAAD5////AgAIAAMAAAD6//7/AgAJAAIAAAD6////AgAJAAMAAAD7//7/AgAIAAIAAAD7////AgAIAAMAAAD8//7/AgAJAAIAAAD8////AgAJAAMAAAD9//7/AgAIAAIAAAD9////AgAIAAMAAAD+//7/AgAJAAIAAAD+////AgAJAAMAAAAJAAAAAgAIAAAAAAAJAAEAAgAIAAEAAAAKAAAAAgAJAAAAAAAKAAEAAgAJAAEAAAAFAAAAAgAKAAAAAAAFAAEAAgAKAAEAAAAGAAAAAgALAAAAAAAGAAEAAgALAAEAAAAPAP//AgAIAAQAAAAPAAAAAgAIAAUAAAAQAP//AgAJAAQAAAAQAAAAAgAJAAUAAAANAAIAAgAIAAIAAAANAAMAAgAIAAMAAAAOAAIAAgAJAAIAAAAOAAMAAgAJAAMAAAAPAAIAAgAIAAIAAAAPAAMAAgAIAAMAAAAQAAIAAgAJAAIAAAAQAAMAAgAJAAMAAAARAAIAAgAIAAIAAAARAAMAAgAIAAMAAAASAAIAAgAJAAIAAAASAAMAAgAJAAMAAAA=")
 tile_set = SubResource("TileSet_6jhuj")
 
-[node name="MachineHiding" parent="." unique_id=218476890 instance=ExtResource("3_ifxxn")]
+[node name="Player" parent="." unique_id=1872723064 instance=ExtResource("3_c750k")]
+position = Vector2(-181, -15)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=988101912]
+position = Vector2(0, 1)
+zoom = Vector2(5.8, 5.8)
+limit_left = -207
+limit_top = -47
+limit_right = 559
+limit_bottom = 63
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="InteractibleAssets" type="Node" parent="." unique_id=1515661303]
+
+[node name="MachineHiding" parent="InteractibleAssets" unique_id=218476890 instance=ExtResource("3_ifxxn")]
 position = Vector2(149, -17)
 
-[node name="janitor_door" parent="." unique_id=1431494753 instance=ExtResource("4_1pmsl")]
+[node name="janitor_door" parent="InteractibleAssets" unique_id=1431494753 instance=ExtResource("4_1pmsl")]
 position = Vector2(340, -18)
+closet_scene = ExtResource("6_ja6tw")
 
-[node name="Elevator_prop" parent="." unique_id=161873961 instance=ExtResource("5_c750k")]
-position = Vector2(-181, -25)
-
-[node name="Elevator_prop2" parent="." unique_id=2137999218 instance=ExtResource("5_c750k")]
-position = Vector2(532, -24)
-
-[node name="TableHiding" parent="." unique_id=746984245 instance=ExtResource("4_lc16d")]
+[node name="TableHiding" parent="InteractibleAssets" unique_id=746984245 instance=ExtResource("4_lc16d")]
 position = Vector2(75, 42)
 
-[node name="MachineHiding2" parent="." unique_id=1653352921 instance=ExtResource("3_ifxxn")]
+[node name="MachineHiding2" parent="InteractibleAssets" unique_id=1653352921 instance=ExtResource("3_ifxxn")]
 position = Vector2(-131, 48)
 
-[node name="Vent" parent="." unique_id=1697855354 instance=ExtResource("7_8lpbp")]
-position = Vector2(35, -23)
+[node name="Elevator" parent="InteractibleAssets" unique_id=685382877 instance=ExtResource("7_blun6")]
+position = Vector2(532, -25)
 
-[node name="AirSecurityBot" parent="." unique_id=1155908972 instance=ExtResource("8_blun6")]
+[node name="Bots" type="Node" parent="." unique_id=1709758974]
+
+[node name="AirSecurityBot" parent="Bots" unique_id=1155908972 instance=ExtResource("8_blun6")]
 position = Vector2(204, 8)
 
-[node name="SecurityBot" parent="." unique_id=1842787356 instance=ExtResource("9_ja6tw")]
+[node name="SecurityBot" parent="Bots" unique_id=1842787356 instance=ExtResource("9_ja6tw")]
 position = Vector2(-27, 32)
 
-[node name="SecurityBot2" parent="." unique_id=438134474 instance=ExtResource("10_ypvp0")]
+[node name="SecurityBot2" parent="Bots" unique_id=438134474 instance=ExtResource("10_ypvp0")]
 position = Vector2(118, 27)
 
-[node name="SecurityBot3" parent="." unique_id=582998913 instance=ExtResource("11_dr1uw")]
+[node name="SecurityBot3" parent="Bots" unique_id=582998913 instance=ExtResource("11_dr1uw")]
 position = Vector2(425, 23)
 
-[node name="green chip" parent="." unique_id=1422851764 instance=ExtResource("12_tuntr")]
+[node name="Collectables" type="Node" parent="." unique_id=1944410699]
+
+[node name="green chip" parent="Collectables" unique_id=1422851764 instance=ExtResource("12_tuntr")]
 position = Vector2(158, 15)
 
-[node name="black chip" parent="." unique_id=1374822201 instance=ExtResource("13_5xs5f")]
+[node name="black chip" parent="Collectables" unique_id=1374822201 instance=ExtResource("13_5xs5f")]
 position = Vector2(267, -5)
 
-[node name="blue coin" parent="." unique_id=887439532 instance=ExtResource("14_t501u")]
+[node name="blue coin" parent="Collectables" unique_id=887439532 instance=ExtResource("14_t501u")]
 position = Vector2(-60, -11)
 
-[node name="black chip2" parent="." unique_id=1848828931 instance=ExtResource("13_5xs5f")]
+[node name="black chip2" parent="Collectables" unique_id=1848828931 instance=ExtResource("13_5xs5f")]
 position = Vector2(38, 16)
 
-[node name="green chip2" parent="." unique_id=1560136344 instance=ExtResource("12_tuntr")]
+[node name="green chip2" parent="Collectables" unique_id=1560136344 instance=ExtResource("12_tuntr")]
 position = Vector2(539, 33)
 
-[node name="blue coin2" parent="." unique_id=1426358836 instance=ExtResource("14_t501u")]
+[node name="blue coin2" parent="Collectables" unique_id=1426358836 instance=ExtResource("14_t501u")]
 position = Vector2(293, 36)
+
+[node name="Assets" type="Node" parent="." unique_id=871531836]
+
+[node name="Elevator_prop" parent="Assets" unique_id=161873961 instance=ExtResource("5_c750k")]
+position = Vector2(-181, -25)
+
+[node name="Vent" parent="Assets" unique_id=1697855354 instance=ExtResource("7_8lpbp")]
+position = Vector2(35, -23)
+
+[node name="PauseMenu" parent="." unique_id=902276345 instance=ExtResource("17_blun6")]

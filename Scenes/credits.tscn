@@ -45,6 +45,7 @@ offset_bottom = 213.33334
 text = " Game Engineers:
  Edgar Lopez
 Joseph Byrant     "
+paragraph_separator = "/n"
 
 [node name="Art" type="Label" parent="CreditControls" unique_id=1681309481]
 layout_mode = 0
@@ -56,6 +57,7 @@ text = " Art:
 Charjani Jones
 Edgar Lopez 
 "
+paragraph_separator = "/n"
 
 [node name="Game Designers" type="Label" parent="CreditControls" unique_id=1769900567]
 layout_mode = 0
@@ -67,6 +69,7 @@ text = " Game Designers:
 Casey Lyons 
 Charjani Jones
 Edgar Lopez      "
+paragraph_separator = "/n"
 
 [node name="Audio Directors" type="Label" parent="CreditControls" unique_id=2008481845]
 layout_mode = 0
@@ -78,3 +81,4 @@ text = " Audio Direction:
  Casey Lyons
  Casey's Friend
 Edgar Lopez"
+paragraph_separator = "nn"
