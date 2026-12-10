@@ -183,6 +183,7 @@ position = Vector2(1072, -16)
 
 [node name="janitor_door2" parent="InteractableAssests" unique_id=1811698923 instance=ExtResource("6_cpa6n")]
 position = Vector2(891, -33)
+closet_scene = ExtResource("11_lt5m3")
 
 [node name="Elevator" parent="InteractableAssests" unique_id=685382877 instance=ExtResource("14_sc7c1")]
 position = Vector2(1220, -41)
