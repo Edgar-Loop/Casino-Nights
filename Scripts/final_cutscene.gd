@@ -45,6 +45,7 @@ func show_dialogue_line() -> void:
 			background.play("Animation_end")
 			dialogue_all.hide()
 			await background.animation_finished
+			await get_tree().create_timer(8.0).timeout
 			get_tree().change_scene_to_file("res://Scenes/start_menu.tscn")
 
 	else:
